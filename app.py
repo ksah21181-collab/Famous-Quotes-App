@@ -7,15 +7,14 @@ Provides both web page rendering and a REST API for quotes.
 import json
 import os
 import random
-from flask import Flasek, render_template, jsonify, request
-
+from flask import Flask, render_template, jsonify, request
 app = Flask(__name__)
 
 # Path to the quotes JSON data file
 DATA_FILE = os.path.join(os.path.dirname(__file__), "quotes.json")
 
 
-def loadE_quotes():
+def load_quotes():
     """Load quotes from the JSON data file."""
     try:
         with open(DATA_FILE, "r", encoding="utf-8") as f:
